@@ -34,6 +34,7 @@ Restate the goal of the issue in one sentence, then list the requirements and th
 - Don't delete, skip or weaken existing tests.
 - Write plan.md in .verification/issue-<n>/ before any code: for each criterion, describe its requirements, how it's met and the test that will prove it.
 - Write tasks.md next to it, as a short checklist, and tick tasks off while working
+- If there is no clear description in the GitHub issue <issue-number>, ask the user to clarify before implementing anything - visual or functional vise. Don't make assumptions about what the user wants.
 
 ## 4. Verify
 

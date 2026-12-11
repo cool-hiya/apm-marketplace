@@ -33,11 +33,13 @@ Added verify check before starting implementation to be sure the application did
 | 0.1.1 | Added - Restate the goal of the issue in one sentence, then list the requirements and the acceptance criteria | To see short description of the issue and see the list of criteria and requirements before doing a task | I got - goal, acceptance criteria & requirements listed|
 | 0.1.2  | Added -  Ask about the [NEEDS CLARIFICATION] item, and end the turn until you answer | I got asked about [NEEDS CLARIFICATION] item to approve and choose one of the solutions | As expected, I got the confirmation block before implementing feature |
 0.1.3 | Added - Write plan.md in .verification/issue-<n>/ before any code: for each criterion, how it's met and the test that will prove it | Just plain description and high level plan of what shoulb be done | Plan per each criterion |
-0.1.4 | Added - Write tasks.md next to it, as a short checklist, and tick tasks off while working | Short checklist of tasks | Short list of tasks with checkbox
+0.1.4 | Added - Write tasks.md next to it, as a short checklist, and tick tasks off while working | Short checklist of tasks | Short list of tasks with checkbox |
+0.1.5 | Added If there is no clear description in the GitHub issue <issue-number>, ask the user to clarify before implementing anything - visual or functional vise. Don't make assumptions about what the user wants | Highlighs and asks additional questions about implementation |  Asked about visual styles and position for card, open/closing behavior|
 
 ## E. Run it twice
 
 - What differed between the two plans, and what rule would stop it?
 First round - $0.66 4 min
 Second round - $0.68 3min 
-Second has poor wording, less descriptive,no goal stated in the beginning and no citation to tests. Less tests (copy postcard only component test, no e2e)
+Different visual postcard functionality. First round - colored blue button -write postcard, full width button - copy posted button
+Second round - outlined, looks like Reset trip, small and centered button for copy postcard. Round 2 has no browser test for copy failure, only a component test. Both has problem with position of message - Postcard copied, but only second round mention about it

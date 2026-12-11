@@ -1,5 +1,5 @@
 name: cool-hiya-delivery-pack
-version: 0.1.4
+version: 0.1.5
 description: "A simple /deliver-item skill: reads a GitHub issue, implements it with tests, runs the project verify command from AGENTS.md and saves evidence."
 author: Cyprus AI Upskilling Program - Agentic Software Delivery
 license: MIT
