@@ -12,6 +12,17 @@ You are delivering one GitHub issue in the current repository. Work through the 
 
 Restate the goal of the issue in one sentence, then list the requirements and the acceptance criteria
 
+## Keep a ledger
+
+`.verification/issue-<number>/ledger.md` is the timeline of this delivery. Create it when the first stage ends:
+
+| Time (UTC) | Step | Action | Result |
+| --- | --- | --- | --- |
+
+- Add a row as each stage ends, fails or stops to ask the user. A stage is each numbered step; in step 3, plan, tests and code count separately.
+- Append only: never edit, delete or reorder rows. Correct a mistake with a new row.
+- Get the time from `date -u +%H:%M`. Record only results you saw in this session.
+
 ## 1. Read the issue
 
 - If no issue number was given, ask for one and stop.
@@ -46,8 +57,13 @@ Restate the goal of the issue in one sentence, then list the requirements and th
 
 Write `.verification/issue-<number>/report.md` with:
 
-- the issue title and link
-- a table with one row per acceptance criterion and the columns **Criterion**, **Result**, **Evidence type** and **Evidence**
+- at the top: issue title and link, pack name and version (from the pack's `apm.yml`) and date (`date -u +%F`), all looked up, never from memory
+- a table with one row per acceptance criterion and the columns **#**, **Criterion**, **Result**, **Evidence type** and **Evidence**:
+
+  | # | Criterion | Result | Evidence type | Evidence |
+  | --- | --- | --- | --- | --- |
+
+  - **#** is the criterion's number in the issue
   - **Result** is `Met`, `Not met` or `Not verified`
   - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
@@ -57,6 +73,8 @@ Write `.verification/issue-<number>/report.md` with:
 
 ## 6. Commit and report
 
-- Commit the change, the tests and the evidence on the branch with the message `Deliver #<number>: <issue title>`.
+- Commit the code and tests first, with the message `Deliver #<number>: <issue title>`, then the evidence (`.verification/issue-<number>/`) on its own, with the message `Evidence for #<number>`.
+- Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that `report.md`, `ledger.md`, `verify.log`, screenshots and video are committed, and say what's missing.
 - Don't push or open a pull request unless the user asks you to.
 - Reply with a short summary, the acceptance-criteria table, and the path to the report.
+- Draft a Reflection titled `Reflection: <pack-name> v<version> on <github-user>/island-hopper#<number>` (criteria results, what went well and wrong, times the user stepped in and why, run time, one or two pack changes), show it, and create it with `gh issue create --repo calum-tomeny-epam/apm-marketplace` only on a clear yes.

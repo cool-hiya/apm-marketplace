@@ -1,4 +1,4 @@
-# Notes: `<github-user>-delivery-pack`
+# Notes: `cool-hiya-delivery-pack`
 
 <!-- Your notes: one section per week 1 block. It comes with the basic pack, so your copy has it too. It isn't published with your pack. -->
 
@@ -35,6 +35,9 @@ Added verify check before starting implementation to be sure the application did
 0.1.3 | Added - Write plan.md in .verification/issue-<n>/ before any code: for each criterion, how it's met and the test that will prove it | Just plain description and high level plan of what shoulb be done | Plan per each criterion |
 0.1.4 | Added - Write tasks.md next to it, as a short checklist, and tick tasks off while working | Short checklist of tasks | Short list of tasks with checkbox |
 0.1.5 | Added If there is no clear description in the GitHub issue <issue-number>, ask the user to clarify before implementing anything - visual or functional vise. Don't make assumptions about what the user wants | Highlighs and asks additional questions about implementation |  Asked about visual styles and position for card, open/closing behavior|
+| 0.2.0 | Added a /grill-spec skill that questions me about a spec issue one question at a time | Gaps in my spec are found, and the issue changes only on my yes | It found gaps (filter look, screen readers, wrapping, status message) and improved the spec; I then asked for the changes as a table in the comment |
+| 0.2.1 | Added - /deliver-item adds a row to ledger.md as each stage ends (time in UTC, step, action, result) and never deletes a row | A committed timeline of the run in .verification/issue-<n>/ledger.md | ledger.md created, recorder all the steps including additional verify steps after catching issue with color |
+| 0.2.2 | Added - at the end of the run: run details at the top of report.md, a # column in the criteria table, code and evidence in separate commits, a git ls-tree check, and a Reflection draft | report.md starts with the run details, two commits, missing files are named, and no Reflection issue without my yes | All four worked: run details on top, two commits, screenshots and video reported missing (as expected), Reflection drafted and not created (i didn't say yes)|
 
 ## E. Run it twice
 
@@ -43,3 +46,53 @@ First round - $0.66 4 min
 Second round - $0.68 3min 
 Different visual postcard functionality. First round - colored blue button -write postcard, full width button - copy posted button
 Second round - outlined, looks like Reset trip, small and centered button for copy postcard. Round 2 has no browser test for copy failure, only a component test. Both has problem with position of message - Postcard copied, but only second round mention about it
+
+
+## 2A. My spec
+
+- Spec: https://github.com/cool-hiya/island-hopper/issues/3
+- The grill's best question, and what it changed:
+ how the selected filter should look like? 
+ how filtered card look for readers? can be reached?
+ for small screens, should the filters wrap on many lines?
+ what happen with the status message?
+ It helped to improve the overall spec and highlight some gaps
+- What I fixed in `/grill-spec` after the first try:
+ Changes should be presented as table in the comment
+- The criterion that was hardest to make provable, and how I rewrote it:
+Criterion 9: "new tests cover the filter" became "new tests cover every acceptance criterion about the filter (1–8)"
+
+## 2B. The gap
+
+- What my week 1 run was missing, or had wrong, against the Required table:
+No pack name, pack version or date in report.md. No ledger.md file. Criteria table missing # column. Code and evidence are in one commit sthey need two, code first
+
+- What my pack asked and guessed on its first run of my spec:
+Asks about displaying count status, list the criterias, requirements. Doesn't guess about position and visual implementation for filters - suggests its option or expect your input. (was added in v0.1.5). But assumed exact filter color itself. No ledger.md file.No pack name, pack version or date in report.md.
+
+- What happened when it resumed in a new session, and anything it redid or lost:
+
+
+## 2C. Runtime evidence
+
+- The example video's length before my fix: · after:
+- What I changed in the recorder:
+- One thing my feature's video showed that the tests didn't, or the other way round:
+
+## 2D. Baseline and ship
+
+Version:
+
+| Tokens (`/usage`, both sessions) | Time | Times I stepped in |
+| --- | --- | --- |
+|  |  |  |
+
+- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
+- What I changed in my spec after the run, and why:
+
+## 3. The bottle
+
+- The spec on my board: *(link)* · Question asked: · Answered by:
+- What went wrong on a spec my pack wasn't tuned for?
+- What my audit of my spec's delivery found, and the break I tried:
+- What my spec's auditor found in my delivery:
