@@ -23,6 +23,18 @@ Restate the goal of the issue in one sentence, then list the requirements and th
 - Append only: never edit, delete or reorder rows. Correct a mistake with a new row.
 - Get the time from `date -u +%H:%M`. Record only results you saw in this session.
 
+## 0. Resume an earlier run
+
+Before step 1, look for `.verification/issue-<number>/ledger.md`, both in the working folder and on the branch (`git show issue-<number>:.verification/issue-<number>/ledger.md`). If neither has it, start at step 1.
+
+If it does, don't start over:
+
+1. Switch to `issue-<number>` if you're not on it. Uncommitted files from the earlier run are expected: keep them. If there are changes that don't belong to this issue, ask the user. Don't delete or recreate the branch.
+2. Read `ledger.md` and `plan.md`.
+3. Read the answer with `gh issue view <number> --comments`, and get the comment's link with `gh issue view <number> --json comments`. The copied question itself isn't an answer.
+4. Add a ledger row `answered by <login> in <comment link>: <answer>` and update `plan.md`. If there's no answer and the user didn't tell you to go on without one, add a row that you're still waiting, and end the run.
+5. Carry on from the last finished step. Don't redo finished steps.
+
 ## 1. Read the issue
 
 - If no issue number was given, ask for one and stop.
@@ -32,19 +44,19 @@ Restate the goal of the issue in one sentence, then list the requirements and th
 
 ## 2. Check the starting point
 
-- Run `git status`. If there are uncommitted changes, stop and ask the user what to do with them.
+- Run `git status`. If there are uncommitted changes other than this run's `.verification/issue-<number>/`, stop and ask the user what to do with them.
 - Read the project's stack adapter: the `evidence-adapter` block in `AGENTS.md`. Note its `setup` and `verify` commands. If there's no adapter, ask the user which command verifies the project.
 - Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
 - Create a branch: `git switch -c issue-<number>`.
-- Ask about the [NEEDS CLARIFICATION] item, and end the turn until you answer
+- Write `plan.md` in `.verification/issue-<number>/` before any code: for each criterion, describe its requirements, how it's met and the test that will prove it. Mark any open question.
+- If the issue has a `[NEEDS CLARIFICATION]` item, **Stop**, or **Go on without an answer** if the user told you to.
 
 ## 3. Implement
 
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
 - Don't delete, skip or weaken existing tests.
-- Write plan.md in .verification/issue-<n>/ before any code: for each criterion, describe its requirements, how it's met and the test that will prove it.
-- Write tasks.md next to it, as a short checklist, and tick tasks off while working
+- Write tasks.md next to `plan.md`, as a short checklist, and tick tasks off while working
 - If there is no clear description in the GitHub issue <issue-number>, ask the user to clarify before implementing anything - visual or functional vise. Don't make assumptions about what the user wants.
 
 ## 4. Verify
@@ -67,6 +79,7 @@ Write `.verification/issue-<number>/report.md` with:
   - **Result** is `Met`, `Not met` or `Not verified`
   - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
+- who answered each question and where (a link to the comment), or the assumption made without an answer
 - the files you changed
 - the commands you ran
 - anything you couldn't verify, and why
@@ -78,3 +91,21 @@ Write `.verification/issue-<number>/report.md` with:
 - Don't push or open a pull request unless the user asks you to.
 - Reply with a short summary, the acceptance-criteria table, and the path to the report.
 - Draft a Reflection titled `Reflection: <pack-name> v<version> on <github-user>/island-hopper#<number>` (criteria results, what went well and wrong, times the user stepped in and why, run time, one or two pack changes), show it, and create it with `gh issue create --repo calum-tomeny-epam/apm-marketplace` only on a clear yes.
+
+## Stop at a blocking question
+
+A question you can't go on without is a `[NEEDS CLARIFICATION]` item in the issue. Never pick an answer yourself.
+
+When you have one:
+
+1. Make sure you're on `issue-<number>` and `plan.md` marks the open question.
+2. Add a ledger row with the result `waiting for an answer to <the question>`.
+3. Print the question in a block the user can paste into a comment on the issue. Post nothing on GitHub yourself.
+4. End the run.
+
+## Go on without an answer
+
+Only when the user tells you to go on without an answer:
+
+1. State what you assume, record it in `plan.md`, and add a ledger row `assumed: <the assumption>`.
+2. In the report, every `Met` that depends on the assumption says `assumption-bound: <the assumption>` in its **Evidence**, next to the evidence itself.

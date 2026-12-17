@@ -38,6 +38,7 @@ Added verify check before starting implementation to be sure the application did
 | 0.2.0 | Added a /grill-spec skill that questions me about a spec issue one question at a time | Gaps in my spec are found, and the issue changes only on my yes | It found gaps (filter look, screen readers, wrapping, status message) and improved the spec; I then asked for the changes as a table in the comment |
 | 0.2.1 | Added - /deliver-item adds a row to ledger.md as each stage ends (time in UTC, step, action, result) and never deletes a row | A committed timeline of the run in .verification/issue-<n>/ledger.md | ledger.md created, recorder all the steps including additional verify steps after catching issue with color |
 | 0.2.2 | Added - at the end of the run: run details at the top of report.md, a # column in the criteria table, code and evidence in separate commits, a git ls-tree check, and a Reflection draft | report.md starts with the run details, two commits, missing files are named, and no Reflection issue without my yes | All four worked: run details on top, two commits, screenshots and video reported missing (as expected), Reflection drafted and not created (i didn't say yes)|
+| 0.2.3 | Added - /deliver-item stops at a [NEEDS CLARIFICATION] question (ledger row, ends the run, posts nothing), marks `assumption-bound` when told to go on without an answer, and resumes from the ledger and the issue comments | A new session carries on from the last finished step and the report says who answered; a run without an answer marks its dependent Met rows | Stop and resume works: the run stopped at the question, and a new session carried on from the ledger without asking again; the report says who answered. Run without an answer (`assumption-bound`): not checked yet |
 
 ## E. Run it twice
 
@@ -71,6 +72,7 @@ No pack name, pack version or date in report.md. No ledger.md file. Criteria tab
 Asks about displaying count status, list the criterias, requirements. Doesn't guess about position and visual implementation for filters - suggests its option or expect your input. (was added in v0.1.5). But assumed exact filter color itself. No ledger.md file.No pack name, pack version or date in report.md.
 
 - What happened when it resumed in a new session, and anything it redid or lost:
+It resumed in a new session from the ledger and didn't ask the [NEEDS CLARIFICATION] question again. It read my answer in the issue comments, added who answered and the comment link to ledger.md and plan.md (on branch own-pack-issue-3-run-3), and carried on with code and tests without redoing the issue reading, baseline verify or plan. Lost: the other clarifications it asked about before, filter position and the active filter's visuals. It didn't ask them again; it chose itself (under the Destinations heading, blue background) and the report doesn't list this as an assumption. The ledger and plan only recorded the status message question.
 
 
 ## 2C. Runtime evidence
