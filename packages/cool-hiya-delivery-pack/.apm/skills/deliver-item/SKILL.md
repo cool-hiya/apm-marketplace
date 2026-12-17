@@ -14,10 +14,7 @@ Restate the goal of the issue in one sentence, then list the requirements and th
 
 ## Keep a ledger
 
-`.verification/issue-<number>/ledger.md` is the timeline of this delivery. Create it when the first stage ends:
-
-| Time (UTC) | Step | Action | Result |
-| --- | --- | --- | --- |
+`.verification/issue-<number>/ledger.md` is the timeline of this delivery. Create it when the first stage ends, from `ledger-template.md` in this skill's folder.
 
 - Add a row as each stage ends, fails or stops to ask the user. A stage is each numbered step; in step 3, plan, tests and code count separately.
 - Append only: never edit, delete or reorder rows. Correct a mistake with a new row.
@@ -49,15 +46,14 @@ If it does, don't start over:
 - Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
 - Create a branch: `git switch -c issue-<number>`.
 - Write `plan.md` in `.verification/issue-<number>/` before any code: for each criterion, describe its requirements, how it's met and the test that will prove it. Mark any open question.
-- If the issue has a `[NEEDS CLARIFICATION]` item, **Stop**, or **Go on without an answer** if the user told you to.
+- If the issue has a `[NEEDS CLARIFICATION]` item, or anything vague or missing (functional behaviour, layout, mockup, text, colours), **Stop**, or **Go on without an answer** if the user told you to.
 
 ## 3. Implement
 
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
-- Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
+- Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live. If a criterion can't be tested automatically, write why in `plan.md` and in the report's **Evidence**, and use `runtime` or `static` evidence.
 - Don't delete, skip or weaken existing tests.
 - Write tasks.md next to `plan.md`, as a short checklist, and tick tasks off while working
-- If there is no clear description in the GitHub issue <issue-number>, ask the user to clarify before implementing anything - visual or functional vise. Don't make assumptions about what the user wants.
 
 ## 4. Verify
 
@@ -67,22 +63,7 @@ If it does, don't start over:
 
 ## 5. Write the evidence
 
-Write `.verification/issue-<number>/report.md` with:
-
-- at the top: issue title and link, pack name and version (from the pack's `apm.yml`) and date (`date -u +%F`), all looked up, never from memory
-- a table with one row per acceptance criterion and the columns **#**, **Criterion**, **Result**, **Evidence type** and **Evidence**:
-
-  | # | Criterion | Result | Evidence type | Evidence |
-  | --- | --- | --- | --- | --- |
-
-  - **#** is the criterion's number in the issue
-  - **Result** is `Met`, `Not met` or `Not verified`
-  - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
-  - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
-- who answered each question and where (a link to the comment), or the assumption made without an answer
-- the files you changed
-- the commands you ran
-- anything you couldn't verify, and why
+Write `.verification/issue-<number>/report.md` from `report-template.md` in this skill's folder, with one row per acceptance criterion. Fill in every section. `Met` needs evidence from this session; otherwise use `Not verified`.
 
 ## 6. Commit and report
 
@@ -94,13 +75,13 @@ Write `.verification/issue-<number>/report.md` with:
 
 ## Stop at a blocking question
 
-A question you can't go on without is a `[NEEDS CLARIFICATION]` item in the issue. Never pick an answer yourself.
+A question you can't go on without is a `[NEEDS CLARIFICATION]` item in the issue, or anything vague or missing (functional behaviour, layout, mockup, text, colours). Never pick an answer yourself.
 
-When you have one:
+When you have one or more:
 
-1. Make sure you're on `issue-<number>` and `plan.md` marks the open question.
-2. Add a ledger row with the result `waiting for an answer to <the question>`.
-3. Print the question in a block the user can paste into a comment on the issue. Post nothing on GitHub yourself.
+1. Make sure you're on `issue-<number>` and `plan.md` marks every open question.
+2. Add a ledger row with the result `waiting for an answer to <the questions>`.
+3. Print all the questions as one numbered list, in a single block the user can paste into one comment on the issue. Post nothing on GitHub yourself.
 4. End the run.
 
 ## Go on without an answer
