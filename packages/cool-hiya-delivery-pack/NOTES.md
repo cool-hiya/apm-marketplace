@@ -1,4 +1,4 @@
-# Notes: `cool-hiya-delivery-pack`
+﻿# Notes: `cool-hiya-delivery-pack`
 
 <!-- Your notes: one section per week 1 block. It comes with the basic pack, so your copy has it too. It isn't published with your pack. -->
 
@@ -40,6 +40,7 @@ Added verify check before starting implementation to be sure the application did
 | 0.2.2 | Added - at the end of the run: run details at the top of report.md, a # column in the criteria table, code and evidence in separate commits, a git ls-tree check, and a Reflection draft | report.md starts with the run details, two commits, missing files are named, and no Reflection issue without my yes | All four worked: run details on top, two commits, screenshots and video reported missing (as expected), Reflection drafted and not created (i didn't say yes)|
 | 0.2.3 | Added - /deliver-item stops at a [NEEDS CLARIFICATION] question (ledger row, ends the run, posts nothing), marks `assumption-bound` when told to go on without an answer, and resumes from the ledger and the issue comments | A new session carries on from the last finished step and the report says who answered; a run without an answer marks its dependent Met rows | Stop and resume works: the run stopped at the question, and a new session carried on from the ledger without asking again; the report says who answered. Run without an answer (`assumption-bound`): not checked yet |
 | 0.2.4 | Added - /deliver-item also stops when the issue has anything vague or missing (functional behaviour, layout, mockup, text, colours), not only a [NEEDS CLARIFICATION] item, and prints all the questions as one numbered list for a single GitHub comment | An unclear issue stops the run, and I get one pasteable comment with a numbered list of questions instead of guessing | Did not work - the run stopped, but it asked only the [NEEDS CLARIFICATION] question |
+| 0.2.5 | Added evidence step: for each criterion a person can see, record runtime evidence the way AGENTS.md describes and cite it as `runtime`; the walkthrough goes in the implementation commit | Screenshots at both sizes and a video, cited as `runtime` in the criteria table, with the walkthrough committed with the code | Video and screenshots created and works |
 
 ## E. Run it twice
 
@@ -78,20 +79,20 @@ It resumed in a new session from the ledger and didn't ask the [NEEDS CLARIFICAT
 
 ## 2C. Runtime evidence
 
-- The example video's length before my fix: · after:
-- What I changed in the recorder:
-- One thing my feature's video showed that the tests didn't, or the other way round:
+- The example video's length before my fix: about 1s. I can't see the captions or the highlights in it. · after: about 12 s. I can see the captions and the highlights.
+- What I changed in the recorder: In `tests/evidence/fixtures.ts`, one `HOLD_MS = 1500` pause after each caption, each highlight and each screenshot, so they stay on screen long enough to read. In `playwright.evidence.config.ts`, the timeout is 120 s. No `slowMo`.
+- One thing my feature's video showed that the tests didn't, or the other way round: how the feature looks (selected choice, wrapping at 320 px)
 
 ## 2D. Baseline and ship
 
-Version:
+Version: 0.2.5 · Run: branch `issue-3` (cool-hiya/island-hopper#3) · Reflection: calum-tomeny-epam/apm-marketplace#50
 
 | Tokens (`/usage`, both sessions) | Time | Times I stepped in |
 | --- | --- | --- |
-|  |  |  |
+| $0.70 | About 5 min by the ledger (07:16–07:21 UTC, both sessions); the Reflection says about 10 | 1: answered the [NEEDS CLARIFICATION] question on the issue ("No, no need") |
 
-- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
-- What I changed in my spec after the run, and why:
+- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs? $0.75, against $0.66 for `own-pack-run-1`. The proof (screenshots, video, ledger, report details) cost little on top. 
+- What I changed in my spec after the run, and why: TODO
 
 ## 3. The bottle
 
