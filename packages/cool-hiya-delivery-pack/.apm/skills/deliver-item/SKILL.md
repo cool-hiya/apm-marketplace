@@ -10,8 +10,6 @@ Issue to deliver: `$ARGUMENTS`
 
 You are delivering one GitHub issue in the current repository. Work through the steps in order. Be honest: never say something passed unless you saw it pass in this session.
 
-Restate the goal of the issue in one sentence, then list the requirements and the acceptance criteria
-
 ## Keep a ledger
 
 `.verification/issue-<number>/ledger.md` is the timeline of this delivery. Create it when the first stage ends, from `ledger-template.md` in this skill's folder.
@@ -19,6 +17,13 @@ Restate the goal of the issue in one sentence, then list the requirements and th
 - Add a row as each stage ends, fails or stops to ask the user. A stage is each numbered step; in step 3, plan, tests and code count separately.
 - Append only: never edit, delete or reorder rows. Correct a mistake with a new row.
 - Get the time from `date -u +%H:%M`. Record only results you saw in this session.
+
+## Keep the task list in step
+
+Show a task list with one item per numbered `##` heading in this skill, in order and titled exactly as the heading is. Show it with your first action, and again every time a step starts, ends or stops. Never drop a step.
+
+Mark each step `pending`, `in progress`, `done`, `skipped` or `blocked`, with a short reason for the last two. On a resume, mark the steps the ledger records as `done`.
+
 
 ## 0. Resume an earlier run
 
@@ -36,7 +41,7 @@ If it does, don't start over:
 
 - If no issue number was given, ask for one and stop.
 - Read it with `gh issue view <number> --json number,title,body,url`. If `gh` is missing or not signed in, ask the user to paste the issue text.
-- List the acceptance criteria, numbered as in the issue.
+- Restate the goal of the issue in one sentence. List the requirements and the acceptance criteria, numbered as in the issue
 - If there are no acceptance criteria, or some can't be checked, say so and ask the user how to proceed before changing anything.
 
 ## 2. Check the starting point
@@ -65,9 +70,11 @@ If it does, don't start over:
 
 Write `.verification/issue-<number>/report.md` from `report-template.md` in this skill's folder, with one row per acceptance criterion. Fill in every section. `Met` needs evidence from this session; otherwise use `Not verified`.
 
+For each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime`.
+
 ## 6. Commit and report
 
-- Commit the code and tests first, with the message `Deliver #<number>: <issue title>`, then the evidence (`.verification/issue-<number>/`) on its own, with the message `Evidence for #<number>`.
+- Commit the code, tests and the runtime walkthrough first (the walkthrough is code, so it goes in the implementation commit), with the message `Deliver #<number>: <issue title>`, then the evidence (`.verification/issue-<number>/`) on its own, with the message `Evidence for #<number>`.
 - Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that `report.md`, `ledger.md`, `verify.log`, screenshots and video are committed, and say what's missing.
 - Don't push or open a pull request unless the user asks you to.
 - Reply with a short summary, the acceptance-criteria table, and the path to the report.
