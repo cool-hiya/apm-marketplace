@@ -30,6 +30,7 @@ Then start Claude Code and run `/deliver-item <issue-number>`.
 
 - The `gh` CLI, signed in, so it can read the issue. Without it, the skill asks you to paste the issue text.
 - A repository with an `AGENTS.md` stack adapter, such as island-hopper, and the toolchain it names (for island-hopper, Node.js and the Playwright browser).
+- For the narrated video: `ffmpeg` and `edge-tts` (Python).
 - Permission to run `git`, `gh` and the project's commands (`npm` for island-hopper), and to edit files in the repository.
 
 ## Known limits

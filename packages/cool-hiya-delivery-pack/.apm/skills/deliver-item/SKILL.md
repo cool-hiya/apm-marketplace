@@ -72,6 +72,18 @@ Write `.verification/issue-<number>/report.md` from `report-template.md` in this
 
 For each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime`.
 
+### Narrate the video
+
+The recorder makes silent videos. Add a voiceover that speaks each caption, in step with the screen.
+
+1. **Tools.** Check `ffmpeg -version` and `python -m edge_tts --help`. If either is missing, ask the user once, showing the install command (`winget install --id Gyan.FFmpeg -e`, `brew install ffmpeg`, or `python -m pip install --user edge-tts`). Install only after a clear yes, then reload PATH. If they decline or the install fails, mark narration `Not verified` in the report and carry on.
+2. **Walkthrough.** For each criterion, in criterion order: do the step and wait for the result, then `caption('Criterion <n>: …')`, then `highlight()` and `shot()`. A caption says only what is on screen at that moment, never what comes next. Narration ahead of the frame is a false `Met`. Before each caption, assert what it says. For keyboard steps, check which element has focus (in Playwright, `toBeFocused()`); for a state or an element, check that state (`toHaveAttribute(...)`, `toBeVisible()`). Work out key presses from the page's tab order, not from memory.
+3. **Timing.** Set `const t0 = Date.now()` at the top of the test. After each caption, ``console.log(`NARRATE ${test.info().project.name} ${Date.now() - t0} <caption text>`)``, so each line names its video (`desktop` or `small-screen`), then wait long enough for it to be spoken (about 400 ms per word).
+4. **Record.** Narration makes a walkthrough long. Before running it, estimate its length: about 8 s per caption, plus 400 ms per word of each caption, plus 30 s spare. Compare it with the repo's test timeout (in Playwright, `timeout` in the config). If the timeout is shorter, set the estimate at the top of the walkthrough test (in Playwright, `test.setTimeout(...)`) without editing the config, and tell the user the repo's timeout and what you set, and suggest raising it. Keep working files in `.verification/issue-<number>/narration/`. Run the evidence command with its output saved there as `evidence.log`. Turn each `NARRATE` line into speech with edge-tts, saved in the same folder.
+5. **Mix.** With ffmpeg, add each clip to the video its `NARRATE` line names, starting 300 ms after its `NARRATE` time, so the voice is never ahead of the picture. Save it as `video/<name>-narrated.webm`.
+6. **Check.** Write `narration/narration.md`: the time and text of each line. Compare each line with its screenshot. If a line says more than the screenshot shows, reword the caption and record again.
+7. **Clean up.** Once the check passes, delete each silent `video/<name>.webm`, rename `video/<name>-narrated.webm` to `video/<name>.webm`, and delete the `narration/` folder. Only spoken videos are committed; the clips, `evidence.log` and `narration.md` are not.
+
 ## 6. Commit and report
 
 - Commit the code, tests and the runtime walkthrough first (the walkthrough is code, so it goes in the implementation commit), with the message `Deliver #<number>: <issue title>`, then the evidence (`.verification/issue-<number>/`) on its own, with the message `Evidence for #<number>`.
